@@ -23,6 +23,7 @@ LOCAL_SRC_FILES := \
 		$(call all-proto-files-under, $(LAUNCHER_PATH)/protos)
 
 LOCAL_RESOURCE_DIR := \
+		$(LOCAL_PATH)/res \
 		$(LOCAL_PATH)/$(LAUNCHER_PATH)/res \
 		$(LOCAL_PATH)/$(LAUNCHER_PATH)/WallpaperPicker/res \
 		frameworks/support/v7/recyclerview/res
