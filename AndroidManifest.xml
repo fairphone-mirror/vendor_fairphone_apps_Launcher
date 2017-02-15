@@ -56,7 +56,7 @@
         android:supportsRtl="true" >
 
         <activity
-            android:name="com.android.launcher3.Launcher"
+            android:name="com.fairphone.fplauncher3.FairphoneLauncher"
             android:launchMode="singleTask"
             android:clearTaskOnLaunch="true"
             android:stateNotNeeded="true"
