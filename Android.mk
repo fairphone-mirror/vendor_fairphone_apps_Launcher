@@ -19,6 +19,7 @@ LOCAL_STATIC_JAVA_LIBRARIES := \
 		android-support-v7-palette
 
 LOCAL_SRC_FILES := \
+		$(call all-java-files-under, src) \
 		$(call all-java-files-under, $(LAUNCHER_PATH)/src) \
 		$(call all-proto-files-under, $(LAUNCHER_PATH)/protos)
 
