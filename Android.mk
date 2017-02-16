@@ -9,6 +9,7 @@ LOCAL_SDK_VERSION := current
 LOCAL_MIN_SDK_VERSION := 16
 LOCAL_OVERRIDES_PACKAGES := Home Launcher2 Launcher3
 LOCAL_PRIVILEGED_MODULE := true
+LOCAL_CERTIFICATE := platform
 
 # Relative path for Launcher3 directory
 LAUNCHER_PATH := ../../../../../packages/apps/Launcher3
