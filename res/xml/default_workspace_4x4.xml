@@ -18,7 +18,7 @@
     <folder
         launcher:screen="0"
         launcher:x="0"
-        launcher:y="3"
+        launcher:y="4"
         launcher:title="@string/google_title">
         <favorite
             launcher:className="com.google.android.googlequicksearchbox.SearchActivity"
@@ -55,7 +55,7 @@
     <resolve
         launcher:screen="0"
         launcher:x="3"
-        launcher:y="3" >
+        launcher:y="4" >
         <favorite launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_MARKET;end" />
         <favorite launcher:uri="market://details?id=com.android.launcher" />
     </resolve>

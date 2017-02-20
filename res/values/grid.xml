@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+         Grid dimensions used by PARTNER_CUSTOMIZATION broadcast.
+         Both grid_num_rows and grid_num_columns need to be set in order to be
+         picked up by com.android.launcher3.Partner.
+    -->
+    <integer name="grid_num_rows">5</integer>
+    <integer name="grid_num_columns">4</integer>
+</resources>
