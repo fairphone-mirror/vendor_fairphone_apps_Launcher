@@ -207,7 +207,8 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public boolean providesSearch() {
-        return false;
+        // In combination with null value of getQsbBar(): Removes search bar
+        return true;
     }
 
     @Override
