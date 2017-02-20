@@ -22,6 +22,8 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fairphone.fplauncher3.helper.UsageStatsHelper;
+
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
 
     private final Launcher mLauncher;
@@ -292,7 +294,8 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public List<ComponentKey> getPredictedApps() {
-        return null;
+        // TODO: find or create constant for number of predicted apps.
+        return new UsageStatsHelper(mLauncher).sortByMostTimeInForeground().getComponentKeys(4);
     }
 
     /**
