@@ -55,9 +55,9 @@ public abstract class FavoritesToHotseatConverter {
      * Indicates whether migration of Edgeswipe favorites to Hotseat items
      * should be performed.
      */
-    public static boolean shouldMigrateFavoritesToHotseat(Context context) {
-        return context != null && (context instanceof Launcher) &&
-            !getSharedPrefs(context).getBoolean(FAVORITES_MIGRATED_KEY, false);
+    public static boolean shouldMigrateFavoritesToHotseat(Launcher launcher) {
+        return launcher != null &&
+            !getSharedPrefs(launcher).getBoolean(FAVORITES_MIGRATED_KEY, false);
     }
 
     /**
@@ -67,20 +67,15 @@ public abstract class FavoritesToHotseatConverter {
      * In any case: Removes legacy settings for edgeswipe favorites and sets a
      * flag to prevent the migration from running in the future.
      */
-    public static void migrateFavoritesToHotseat(Context context) {
-        if (!(context instanceof Launcher)) {
-            // Context must be Launcher
-            return;
-        }
-
-        Hotseat hotseat = ((Launcher) context).getHotseat();
+    public static void migrateFavoritesToHotseat(Launcher launcher) {
+        Hotseat hotseat = launcher.getHotseat();
         LauncherProvider provider = LauncherAppState.getLauncherProvider();
 
         // Skip migration if hotseat contains icons or DB was newly created.
         if (!(provider.wasNewDbCreated() || hotseat.hasIcons())) {
 
             ArrayList<ComponentName> componentNames =
-                FavoritesStorageHelper.getComponentNamesOfFavorites(context);
+                FavoritesStorageHelper.getComponentNamesOfFavorites(launcher);
 
             for (int i = 0; i < componentNames.size(); i++) {
                 ComponentName componentName = componentNames.get(i);
@@ -89,16 +84,16 @@ public abstract class FavoritesToHotseatConverter {
                     continue;
                 }
 
-                ItemInfo info = hotseatShortcutFromComponentName(context,
+                ItemInfo info = hotseatShortcutFromComponentName(launcher,
                             componentName, i);
 
-                LauncherModel.addItemToDatabase(context, info,
+                LauncherModel.addItemToDatabase(launcher, info,
                         LauncherSettings.Favorites.CONTAINER_HOTSEAT,
                         info.screenId, info.cellX, info.cellY);
             }
             reloadWorkspace();
         }
-        setMigrationDone(context);
+        setMigrationDone(launcher);
     }
 
     private static ShortcutInfo hotseatShortcutFromComponentName(
