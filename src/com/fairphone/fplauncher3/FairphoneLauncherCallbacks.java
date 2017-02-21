@@ -262,7 +262,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public boolean shouldMoveToDefaultScreenOnHomeIntent() {
-        return false;
+        return true;
     }
 
     @Override
