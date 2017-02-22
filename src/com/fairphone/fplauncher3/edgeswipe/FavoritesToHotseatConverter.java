@@ -15,7 +15,7 @@
  */
 package com.fairphone.fplauncher3.edgeswipe;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -70,26 +70,33 @@ public abstract class FavoritesToHotseatConverter {
         // Skip migration if hotseat contains icons or DB was newly created.
         if (!wouldOverwriteHotseat(launcher)) {
 
-            ArrayList<ComponentName> componentNames =
+            List<ComponentName> componentNames =
                 FavoritesStorageHelper.getComponentNamesOfFavorites(launcher);
 
-            for (int i = 0; i < componentNames.size(); i++) {
-                ComponentName componentName = componentNames.get(i);
-
-                if (componentName == null) {
-                    continue;
-                }
-
-                ItemInfo info = hotseatShortcutFromComponentName(launcher,
-                            componentName, i);
-
-                LauncherModel.addItemToDatabase(launcher, info,
-                        LauncherSettings.Favorites.CONTAINER_HOTSEAT,
-                        info.screenId, info.cellX, info.cellY);
+            if (componentNames.isEmpty()) {
+                LauncherAppState.getLauncherProvider().loadDefaultFavoritesIfNecessary();
+            } else {
+                addAllToHotseat(launcher, componentNames);
+                reloadWorkspace();
             }
-            reloadWorkspace();
         }
         setMigrationDone(launcher);
+    }
+
+    private static void addAllToHotseat(Launcher launcher, List<ComponentName> componentNames) {
+        for (int i = 0; i < componentNames.size(); i++) {
+            ComponentName componentName = componentNames.get(i);
+
+            if (componentName == null) {
+                continue;
+            }
+
+            ItemInfo info = hotseatShortcutFromComponentName(launcher, componentName, i);
+
+            LauncherModel.addItemToDatabase(launcher, info,
+                    LauncherSettings.Favorites.CONTAINER_HOTSEAT,
+                    info.screenId, info.cellX, info.cellY);
+        }
     }
 
     private static boolean wouldOverwriteHotseat(Launcher launcher) {
