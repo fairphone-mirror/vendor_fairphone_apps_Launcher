@@ -48,7 +48,6 @@ import com.fairphone.fplauncher3.edgeswipe.editor.FavoritesStorageHelper;
  * hotseat in order to provide users access to their favorites after migration.
  */
 public abstract class FavoritesToHotseatConverter {
-    private static final String TAG = "FavoritesToHotseatConverter";
     private static final String FAVORITES_MIGRATED_KEY = "EDGESWIPE_FAVORITES_MIGRATED_KEY";
 
     /**
