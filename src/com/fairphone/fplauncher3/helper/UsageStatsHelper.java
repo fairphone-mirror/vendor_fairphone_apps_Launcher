@@ -1,6 +1,5 @@
 package com.fairphone.fplauncher3.helper;
 
-import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherModel;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.compat.UserHandleCompat;
@@ -27,18 +26,18 @@ import java.util.List;
  */
 public class UsageStatsHelper {
 
-    private Launcher mLauncher;
+    private Context mContext;
     private UsageStatsManager mUsageStatsManager;
     private List<UsageStats> mUsageStatsList;
 
-    public UsageStatsHelper(Launcher launcher) {
-        mLauncher = launcher;
+    public UsageStatsHelper(Context context) {
+        mContext = context;
 
         if (isUsageDataAvailable()) {
-            mUsageStatsManager = (UsageStatsManager) mLauncher
+            mUsageStatsManager = (UsageStatsManager) mContext
                     .getSystemService("usagestats");
 
-            mUsageStatsList = filterValidPackages(mLauncher,
+            mUsageStatsList = filterValidPackages(mContext,
                     getUsageStatistics(UsageStatsManager.INTERVAL_YEARLY),
                     UserHandleCompat.myUserHandle());
         } else {
@@ -94,7 +93,7 @@ public class UsageStatsHelper {
      */
     private List<LauncherActivityInfoCompat> getActivities(int n) {
         List<LauncherActivityInfoCompat> result = new ArrayList<>();
-        LauncherAppsCompat launcherApps = LauncherAppsCompat.getInstance(mLauncher);
+        LauncherAppsCompat launcherApps = LauncherAppsCompat.getInstance(mContext);
 
         for (UsageStats us : mUsageStatsList) {
             List<LauncherActivityInfoCompat> activities = launcherApps.getActivityList(
