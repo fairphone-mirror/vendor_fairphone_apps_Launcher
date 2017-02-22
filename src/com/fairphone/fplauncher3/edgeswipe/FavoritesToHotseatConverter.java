@@ -54,9 +54,9 @@ public abstract class FavoritesToHotseatConverter {
      * Indicates whether migration of Edgeswipe favorites to Hotseat items
      * should be performed.
      */
-    public static boolean shouldMigrateFavoritesToHotseat(Launcher launcher) {
-        return launcher != null &&
-            !getSharedPrefs(launcher).getBoolean(FAVORITES_MIGRATED_KEY, false);
+    public static boolean hasMigrationRunAlready(Launcher launcher) {
+        return launcher == null ||
+            getSharedPrefs(launcher).getBoolean(FAVORITES_MIGRATED_KEY, false);
     }
 
     /**
@@ -67,11 +67,8 @@ public abstract class FavoritesToHotseatConverter {
      * flag to prevent the migration from running in the future.
      */
     public static void migrateFavoritesToHotseat(Launcher launcher) {
-        Hotseat hotseat = launcher.getHotseat();
-        LauncherProvider provider = LauncherAppState.getLauncherProvider();
-
         // Skip migration if hotseat contains icons or DB was newly created.
-        if (!(provider.wasNewDbCreated() || hotseat.hasIcons())) {
+        if (!wouldOverwriteHotseat(launcher)) {
 
             ArrayList<ComponentName> componentNames =
                 FavoritesStorageHelper.getComponentNamesOfFavorites(launcher);
@@ -93,6 +90,13 @@ public abstract class FavoritesToHotseatConverter {
             reloadWorkspace();
         }
         setMigrationDone(launcher);
+    }
+
+    private static boolean wouldOverwriteHotseat(Launcher launcher) {
+        Hotseat hotseat = launcher.getHotseat();
+        LauncherProvider provider = LauncherAppState.getLauncherProvider();
+
+        return provider.wasNewDbCreated() || hotseat.hasIcons();
     }
 
     private static ShortcutInfo hotseatShortcutFromComponentName(
