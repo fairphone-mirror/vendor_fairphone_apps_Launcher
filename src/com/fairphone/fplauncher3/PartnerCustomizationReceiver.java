@@ -9,7 +9,6 @@ import android.content.Intent;
  * is provided in resources.
  */
 class PartnerCustomizationReceiver extends BroadcastReceiver {
-    private static String TAG = "FairphonePartnerCustomization";
 
     public PartnerCustomizationReceiver() {
     }
