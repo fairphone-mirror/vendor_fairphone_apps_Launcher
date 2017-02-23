@@ -17,6 +17,8 @@ package com.fairphone.fplauncher3.edgeswipe.editor;
 
 import java.util.ArrayList;
 
+import com.fairphone.fplauncher3.R;
+
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -52,15 +54,32 @@ public abstract class FavoritesStorageHelper
             if (!hasOnlyNullEntries(favorites)) {
                 return favorites;
             }
+
+            /* Only null references were stored in edgeswipe menu. Probably
+             * user had removed all icons. Try getting old default apps.
+             */
+            String defaultApps = getDefaultEdgeSwipeApps(context);
+            if (defaultApps != null) {
+                return stringToComponentNameArray(defaultApps);
+            }
         }
         return new ArrayList<ComponentName>();
     }
 
     /**
      * Get component names from preferences.
+     *
+     * Fall back to legacy default component names in case that string is null.
      */
     private static String getComponentNamesString(Context context) {
-        return getSharedPrefs(context).getString(FAVORITES_APPS_KEY, "");
+        String componentNamesString = getSharedPrefs(context).getString(
+                FAVORITES_APPS_KEY, null);
+
+        if (componentNamesString == null || componentNamesString.isEmpty()) {
+            componentNamesString = getDefaultEdgeSwipeApps(context);
+        }
+
+        return componentNamesString;
     }
 
     private static boolean hasOnlyNullEntries(ArrayList<ComponentName> list) {
@@ -83,6 +102,10 @@ public abstract class FavoritesStorageHelper
     private static SharedPreferences getSharedPrefs(Context context) {
         return context.getSharedPreferences(FAVORITES_APPS_SHARED_PREFERENCES_FILE_NAME,
                 Context.MODE_PRIVATE);
+    }
+
+    public static String getDefaultEdgeSwipeApps(Context context) {
+        return context.getResources().getString(R.string.edge_swipe_default_apps);
     }
 
     /**
