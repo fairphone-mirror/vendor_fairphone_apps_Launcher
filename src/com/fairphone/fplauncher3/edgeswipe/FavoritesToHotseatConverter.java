@@ -83,6 +83,10 @@ public abstract class FavoritesToHotseatConverter {
                 ItemInfo info = hotseatShortcutFromComponentName(launcher,
                             componentName, i);
 
+                if (info == null) {
+                    continue;
+                }
+
                 LauncherModel.addItemToDatabase(launcher, info,
                         LauncherSettings.Favorites.CONTAINER_HOTSEAT,
                         info.screenId, info.cellX, info.cellY);
@@ -107,6 +111,11 @@ public abstract class FavoritesToHotseatConverter {
 
         PackageManager pm = context.getPackageManager();
         ResolveInfo rInfo = pm.resolveActivity(intent, 0);
+
+        if (rInfo == null) {
+            return null;
+        }
+
         LauncherActivityInfoCompat info =
                 LauncherActivityInfoCompat.fromResolveInfo(rInfo, context);
 
