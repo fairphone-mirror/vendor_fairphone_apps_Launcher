@@ -83,14 +83,9 @@ public abstract class FavoritesToHotseatConverter {
                 ItemInfo info = hotseatShortcutFromComponentName(launcher,
                             componentName, i);
 
-                if (info == null) {
-                    continue;
-                }
-                
                 LauncherModel.addItemToDatabase(launcher, info,
                         LauncherSettings.Favorites.CONTAINER_HOTSEAT,
                         info.screenId, info.cellX, info.cellY);
-                }
             }
             reloadWorkspace();
         }
@@ -112,23 +107,19 @@ public abstract class FavoritesToHotseatConverter {
 
         PackageManager pm = context.getPackageManager();
         ResolveInfo rInfo = pm.resolveActivity(intent, 0);
-        if (rInfo != null) {
-          LauncherActivityInfoCompat info =
-                  LauncherActivityInfoCompat.fromResolveInfo(rInfo, context);
+        LauncherActivityInfoCompat info =
+                LauncherActivityInfoCompat.fromResolveInfo(rInfo, context);
 
-          IconCache iconCache = LauncherAppState.getInstance().getIconCache();
+        IconCache iconCache = LauncherAppState.getInstance().getIconCache();
 
-          AppInfo appInfo = new AppInfo(context, info, info.getUser(), iconCache);
-          appInfo.screenId = indexToScreenId(position);
-          appInfo.cellX = position;
-          appInfo.cellY = 0;
-          appInfo.rank = position;
-          appInfo.container = LauncherSettings.Favorites.CONTAINER_HOTSEAT;
+        AppInfo appInfo = new AppInfo(context, info, info.getUser(), iconCache);
+        appInfo.screenId = indexToScreenId(position);
+        appInfo.cellX = position;
+        appInfo.cellY = 0;
+        appInfo.rank = position;
+        appInfo.container = LauncherSettings.Favorites.CONTAINER_HOTSEAT;
 
-          return appInfo.makeShortcut();
-        } else {
-            return null;
-        }
+        return appInfo.makeShortcut();
     }
 
     private static int indexToScreenId(int index) {
