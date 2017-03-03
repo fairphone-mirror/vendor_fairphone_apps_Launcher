@@ -1,15 +1,14 @@
 package com.fairphone.fplauncher3.helper;
 
-import com.android.launcher3.LauncherModel;
-import com.android.launcher3.Utilities;
-import com.android.launcher3.compat.UserHandleCompat;
-import com.android.launcher3.compat.LauncherActivityInfoCompat;
-import com.android.launcher3.compat.LauncherAppsCompat;
-import com.android.launcher3.util.ComponentKey;
-
 import android.app.usage.UsageStats;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
+import android.content.pm.LauncherApps;
+import android.content.pm.LauncherActivityInfo;
+import android.os.Build;
+import android.os.Process;
+import android.os.UserHandle;
+import android.util.Pair;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -18,30 +17,38 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Generates lists of {@code n} most recent used apps and {@code n} most used
- * apps from {@link android.app.usage.UsageStats} data.
+ * Generates lists of {@code numberMostUsed} most recent used apps and
+ * {@code numberRecentlyUsed} most used apps from
+ * {@link android.app.usage.UsageStats} data.
  *
- * TODO: Return usage data for all users in
+ * Returns data for primary user. Does not return usage data for all users in
  * {@link com.android.launcher3.compat.UserManagerCompatVL.getUserProfiles()}.
+ * since we do not get separate usage data for profiles and could not
+ * distinguish which icon to show.
  */
 public class UsageStatsHelper {
 
+    private static final String TAG = "UsageStatsHelper";
+    // Constant Context.USAGE_STATS_SERVICE is only introduced in API 22.
+    private static final String USAGE_STATS_SERVICE = "usagestats";
+
     private Context mContext;
-    private UsageStatsManager mUsageStatsManager;
-    private List<UsageStats> mUsageStatsList;
+    private LauncherApps mLauncherApps;
+    private UserHandle mUser;
+    private List<LauncherActivityInfo> mRecentlyUsed;
+    private List<LauncherActivityInfo> mMostUsed;
 
-    public UsageStatsHelper(Context context) {
-        mContext = context;
-
+    public UsageStatsHelper(Context context, int numberMostUsed, int numberRecentlyUsed) {
         if (isUsageDataAvailable()) {
-            mUsageStatsManager = (UsageStatsManager) mContext
-                    .getSystemService("usagestats");
+            mContext = context;
+            mLauncherApps = (LauncherApps) mContext.getSystemService(Context.LAUNCHER_APPS_SERVICE);
+            // We only support one user
+            mUser = Process.myUserHandle();
 
-            mUsageStatsList = filterValidPackages(mContext,
-                    getUsageStatistics(UsageStatsManager.INTERVAL_YEARLY),
-                    UserHandleCompat.myUserHandle());
+            createSortedUsageStats(numberMostUsed, numberRecentlyUsed);
         } else {
-            mUsageStatsList = Collections.emptyList();
+            mRecentlyUsed = Collections.emptyList();
+            mMostUsed = Collections.emptyList();
         }
     }
 
@@ -51,116 +58,134 @@ public class UsageStatsHelper {
      * {@link android.app.usage.UsageStats} has been introduced in API level 21.
      */
     public static boolean isUsageDataAvailable() {
-        return Utilities.ATLEAST_LOLLIPOP;
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP;
     }
 
     /**
-     * Sorts internal list of {@link UsageStats} by total time they have been
-     * in foreground in decending order.
+     * Return at most {@code numberRecentlyUsed} (subject to availability)
+     * {@link LauncherActivityInfo} for most recently used apps in descending
+     * order.
      */
-    public UsageStatsHelper sortByMostTimeInForeground() {
-        Collections.sort(mUsageStatsList, new MostTimeInForegroundComparatorDesc());
-        return this;
+    public List<LauncherActivityInfo> getRecentlyUsedApps() {
+        return mRecentlyUsed;
     }
 
     /**
-     * Sorts internal list of {@link UsageStats} by time they have been least
-     * recently launched in decending order.
+     * Return at most {@code numberMostUsed} (subject to availability)
+     * {@link LauncherActivityInfo} for most used apps in descending order.
      */
-    public UsageStatsHelper sortByLeastRecentlyLaunched() {
-        Collections.sort(mUsageStatsList, new LastTimeLaunchedComparatorDesc());
-        return this;
+    public List<LauncherActivityInfo> getMostUsedApps() {
+        return mMostUsed;
     }
 
     /**
-     * Returns {@code n} first apps as {@link ComponentKey}.
+     * Create {@code mRecentlyUsed} and {@code mMostUsed} lists and fill them
+     * with {@code numberRecentlyUsed} and {@code numberMostUsed} elements
+     * respectively.
+     *
+     * Elements that are in {@code mMostUsed} are excluded from
+     * {@code mRecentlyUsed}.
      */
-    public List<ComponentKey> getComponentKeys(int n) {
-        List<LauncherActivityInfoCompat> activities = getActivities(n);
+    private void createSortedUsageStats(int numberMostUsed, int numberRecentlyUsed) {
+        List<Pair<Long, LauncherActivityInfo>> most = new ArrayList<>();
+        List<Pair<Long, LauncherActivityInfo>> recent = new ArrayList<>();
 
-        List<ComponentKey> componentKeys = new ArrayList<>();
-        for (LauncherActivityInfoCompat activity : activities) {
-            componentKeys.add(new ComponentKey(
-                        activity.getComponentName(), activity.getUser()));
+        for (UsageStats stat : getUsageStatistics()) {
+            LauncherActivityInfo activity = getLauncherActivityInfo(stat.getPackageName());
+            if (activity != null) {
+                most.add(new Pair<>(new Long(stat.getTotalTimeInForeground()), activity));
+                recent.add(new Pair<>(new Long(stat.getLastTimeUsed()), activity));
+            }
         }
 
-        return componentKeys;
+        Collections.sort(most, new TimedPairSorterComparator());
+        Collections.sort(recent, new TimedPairSorterComparator());
+
+        mMostUsed = getLauncherActivitiesFromPairList(most, numberMostUsed, null);
+        mRecentlyUsed = getLauncherActivitiesFromPairList(recent, numberMostUsed, mMostUsed);
     }
 
     /**
-     * Returns first {@code n} activities of apps in list that have a
-     * {@code Launcher} activity.
+     * Return the first {@code length} right side {@link LauncherActivityInfo}
+     * elements included in {@code pairs}.
+     *
+     * Skips over {@code null} elements and elements in {@code exclude} unless
+     * it is {@code null}.
      */
-    private List<LauncherActivityInfoCompat> getActivities(int n) {
-        List<LauncherActivityInfoCompat> result = new ArrayList<>();
-        LauncherAppsCompat launcherApps = LauncherAppsCompat.getInstance(mContext);
+    private static List<LauncherActivityInfo> getLauncherActivitiesFromPairList(
+            List<Pair<Long, LauncherActivityInfo>> pairs, int length, List<LauncherActivityInfo> exclude) {
 
-        for (UsageStats us : mUsageStatsList) {
-            List<LauncherActivityInfoCompat> activities = launcherApps.getActivityList(
-                        us.getPackageName(), UserHandleCompat.myUserHandle());
-
-            if (activities.size() > 0) {
-                // TODO: Do we need a smarter way of selecting an activity?
-                result.add(activities.get(0));
+        List<LauncherActivityInfo> activities = new ArrayList<>(length);
+        for (Pair<Long, LauncherActivityInfo> pair : pairs) {
+            if (exclude == null || !exclude.contains(pair.second)) {
+                activities.add(pair.second);
             }
-
-            if (result.size() >= n) {
+            if (activities.size() >= length) {
                 break;
             }
         }
-        return result;
+        return activities;
+    }
+
+    /**
+     * Find the first enabled launcher activity for {@code packageName} and the
+     * current user.
+     *
+     * Returns {@code null} if no such activity exists.
+     */
+    private LauncherActivityInfo getLauncherActivityInfo(String packageName) {
+        List<LauncherActivityInfo> activities = mLauncherApps.getActivityList(packageName, mUser);
+
+        for (LauncherActivityInfo activity : activities) {
+            if (mLauncherApps.isActivityEnabled(activity.getComponentName(), mUser)) {
+                return activity;
+            }
+        }
+        return null;
     }
 
     /**
      * Returns a list of {@link UsageStats} for the time span
      * {@code intervalType} as defined in {@link UsageStatsManager}.
      */
-    private List<UsageStats> getUsageStatistics(int intervalType) {
+    private List<UsageStats> getUsageStatistics() {
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.YEAR, -1);
+        final int interval = UsageStatsManager.INTERVAL_YEARLY;
+        final long from = cal.getTimeInMillis();
+        final long to = System.currentTimeMillis();
 
-        return mUsageStatsManager.queryUsageStats(intervalType, cal.getTimeInMillis(),
-                        System.currentTimeMillis());
+        UsageStatsManager usm = (UsageStatsManager) mContext.getSystemService(USAGE_STATS_SERVICE);
+        return usm.queryUsageStats(interval, from, to);
     }
 
     /**
-     * Returns a list of all elements in {@code usageStats} which are valid
-     * for {@code user}.
+     * Null-safe implementation of {@link Comparator} that compares
+     * {@code left} and {@code right} based on the timestamps encoded as
+     * {@link Long}.
      */
-    private static List<UsageStats> filterValidPackages(Context context,
-            List<UsageStats> usageStats, UserHandleCompat user) {
-
-        List<UsageStats> result = new ArrayList<>();
-
-        for (UsageStats us : usageStats) {
-            if (LauncherModel.isValidPackage(context, us.getPackageName(), user)) {
-                result.add(us);
+    private static class TimedPairSorterComparator implements Comparator<Pair<Long, LauncherActivityInfo>> {
+        @Override
+        public int compare(Pair<Long, LauncherActivityInfo> left, Pair<Long, LauncherActivityInfo> right) {
+            if (left == right) {
+                return 0;
             }
-        }
-        return result;
-    }
-
-    /**
-     * The {@link Comparator} to sort a collection of {@link UsageStats} sorted by the total
-     * time the app was in foreground in the descendant order.
-     */
-    private static class MostTimeInForegroundComparatorDesc implements Comparator<UsageStats> {
-
-        @Override
-        public int compare(UsageStats left, UsageStats right) {
-            return (int) (right.getTotalTimeInForeground() - left.getTotalTimeInForeground());
-        }
-    }
-
-    /**
-     * The {@link Comparator} to sort a collection of {@link UsageStats} sorted by the timestamp
-     * last time the app was used in the descendant order.
-     */
-    private static class LastTimeLaunchedComparatorDesc implements Comparator<UsageStats> {
-
-        @Override
-        public int compare(UsageStats left, UsageStats right) {
-            return (int) (right.getLastTimeUsed() - left.getLastTimeUsed());
+            if (left == null) {
+                return -1;
+            }
+            if (right == null) {
+                return 1;
+            }
+            if (left.first == right.first) {
+                return 0;
+            }
+            if (left.first == null) {
+                return -1;
+            }
+            if (right.first == null) {
+                return 1;
+            }
+            return Long.compare(right.first, left.first);
         }
     }
 }

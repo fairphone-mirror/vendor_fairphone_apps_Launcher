@@ -4,6 +4,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
+import android.content.pm.LauncherActivityInfo;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.Menu;
@@ -15,6 +16,7 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherCallbacks;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.allapps.AllAppsSearchBarController;
+import com.android.launcher3.compat.UserHandleCompat;
 import com.android.launcher3.util.ComponentKey;
 
 import java.io.FileDescriptor;
@@ -294,8 +296,17 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public List<ComponentKey> getPredictedApps() {
-        // TODO: find or create constant for number of predicted apps.
-        return new UsageStatsHelper(mLauncher).sortByMostTimeInForeground().getComponentKeys(4);
+        // TODO: find configuration or create constant for number of predicted apps.
+        final int length = 4;
+
+        List<ComponentKey> componentKeys = new ArrayList<>(length);
+        List<LauncherActivityInfo> lais = new UsageStatsHelper(mLauncher, length, 0).getMostUsedApps();
+
+        for (LauncherActivityInfo info : lais) {
+            componentKeys.add(new ComponentKey(info.getComponentName(),
+                        UserHandleCompat.fromUser(info.getUser())));
+        }
+        return componentKeys;
     }
 
     /**
