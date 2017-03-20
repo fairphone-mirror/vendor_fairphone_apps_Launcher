@@ -39,9 +39,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        if (!FavoritesToHotseatConverter.hasMigrationRunAlready(mLauncher)) {
-            FavoritesToHotseatConverter.migrateFavoritesToHotseat(mLauncher);
-        }
+
     }
 
     @Override
@@ -136,7 +134,9 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void finishBindingItems(boolean upgradePath) {
-
+        if (!FavoritesToHotseatConverter.hasMigrationRunAlready(mLauncher)) {
+            FavoritesToHotseatConverter.migrateFavoritesToHotseat(mLauncher);
+        }
     }
 
     @Override

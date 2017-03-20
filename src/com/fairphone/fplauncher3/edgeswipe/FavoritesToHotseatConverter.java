@@ -26,7 +26,6 @@ import android.content.SharedPreferences;
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.compat.LauncherActivityInfoCompat;
-import com.android.launcher3.Hotseat;
 import com.android.launcher3.IconCache;
 import com.android.launcher3.ItemInfo;
 import com.android.launcher3.Launcher;
@@ -97,18 +96,7 @@ public abstract class FavoritesToHotseatConverter {
     }
 
     private static boolean wouldOverwriteHotseat(Launcher launcher) {
-        /* LAU-23: Apparently we run migration in newly created DB.
-         * Does provider.wasNewDbCreated() not work as expected? We already know
-         * that hotseat.hasIcons() returns false if new DB was created.
-         * Maybe reloading workspace helps? We could do that because the test
-         * should only be run at the very first time the Launcher is set up
-         * anyway.
-         */
-        reloadWorkspace();
-        Hotseat hotseat = launcher.getHotseat();
-        LauncherProvider provider = LauncherAppState.getLauncherProvider();
-
-        return provider.wasNewDbCreated() || hotseat.hasIcons();
+        return launcher.getHotseat().hasIcons();
     }
 
     private static ShortcutInfo hotseatShortcutFromComponentName(
