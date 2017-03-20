@@ -7,6 +7,6 @@
         com.android.dialer,com.android.dialer.DialtactsActivity;
         com.google.android.apps.messaging,com.google.android.apps.messaging.ui.ConversationListActivity;
         com.android.chrome,com.google.android.apps.chrome.Main;
-        com.android.camera2,com.android.camera.CameraLauncher;
+        com.google.android.GoogleCamera,com.android.camera.CameraLauncher;
     </string>
 </resources>
