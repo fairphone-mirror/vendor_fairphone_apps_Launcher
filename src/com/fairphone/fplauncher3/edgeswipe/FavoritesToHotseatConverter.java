@@ -26,7 +26,6 @@ import android.content.SharedPreferences;
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.compat.LauncherActivityInfoCompat;
-import com.android.launcher3.Hotseat;
 import com.android.launcher3.IconCache;
 import com.android.launcher3.ItemInfo;
 import com.android.launcher3.Launcher;
@@ -97,10 +96,7 @@ public abstract class FavoritesToHotseatConverter {
     }
 
     private static boolean wouldOverwriteHotseat(Launcher launcher) {
-        Hotseat hotseat = launcher.getHotseat();
-        LauncherProvider provider = LauncherAppState.getLauncherProvider();
-
-        return provider.wasNewDbCreated() || hotseat.hasIcons();
+        return launcher.getHotseat().hasIcons();
     }
 
     private static ShortcutInfo hotseatShortcutFromComponentName(
