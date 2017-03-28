@@ -29,6 +29,7 @@ import com.fairphone.fplauncher3.helper.UsageStatsHelper;
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
 
     private final Launcher mLauncher;
+    private List<ComponentKey> mPredictedApps;
 
     public FairphoneLauncherCallbacks(Launcher launcher) {
         mLauncher = launcher;
@@ -41,7 +42,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-
+        updatePredictedApps();
     }
 
     @Override
@@ -51,7 +52,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onResume() {
-
+        updatePredictedApps();
     }
 
     @Override
@@ -296,17 +297,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public List<ComponentKey> getPredictedApps() {
-        // TODO: find configuration or create constant for number of predicted apps.
-        final int length = 4;
-
-        List<ComponentKey> componentKeys = new ArrayList<>(length);
-        List<LauncherActivityInfo> lais = new UsageStatsHelper(mLauncher, length, 0).getMostUsedApps();
-
-        for (LauncherActivityInfo info : lais) {
-            componentKeys.add(new ComponentKey(info.getComponentName(),
-                        UserHandleCompat.fromUser(info.getUser())));
-        }
-        return componentKeys;
+        return mPredictedApps;
     }
 
     /**
@@ -356,5 +347,15 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
 
+    }
+
+    private void updatePredictedApps() {
+        if (UsageStatsHelper.isUsageDataAvailable()) {
+            new Runnable() {
+                public void run() {
+                    mPredictedApps = UsageStatsHelper.getMostUsedApps(mLauncher);
+                }
+            }.run();
+        }
     }
 }
