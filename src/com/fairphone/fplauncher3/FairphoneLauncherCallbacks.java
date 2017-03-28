@@ -42,7 +42,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        updatePredictedApps();
+
     }
 
     @Override
