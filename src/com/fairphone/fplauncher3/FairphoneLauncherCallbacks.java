@@ -24,6 +24,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fairphone.fplauncher3.edgeswipe.FavoritesToHotseatConverter;
 import com.fairphone.fplauncher3.helper.UsageStatsHelper;
 
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
@@ -137,7 +138,9 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void finishBindingItems(boolean upgradePath) {
-
+        if (!FavoritesToHotseatConverter.hasMigrationRunAlready(mLauncher)) {
+            FavoritesToHotseatConverter.migrateFavoritesToHotseat(mLauncher);
+        }
     }
 
     @Override
@@ -212,7 +215,8 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public boolean providesSearch() {
-        return false;
+        // In combination with null value of getQsbBar(): Removes search bar
+        return true;
     }
 
     @Override
@@ -267,7 +271,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public boolean shouldMoveToDefaultScreenOnHomeIntent() {
-        return false;
+        return true;
     }
 
     @Override
