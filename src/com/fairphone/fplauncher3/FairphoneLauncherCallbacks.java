@@ -4,6 +4,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
+import android.content.pm.LauncherActivityInfo;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.Menu;
@@ -15,6 +16,7 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherCallbacks;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.allapps.AllAppsSearchBarController;
+import com.android.launcher3.compat.UserHandleCompat;
 import com.android.launcher3.util.ComponentKey;
 
 import java.io.FileDescriptor;
@@ -23,10 +25,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fairphone.fplauncher3.edgeswipe.FavoritesToHotseatConverter;
+import com.fairphone.fplauncher3.helper.UsageStatsHelper;
 
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
 
     private final Launcher mLauncher;
+    private List<ComponentKey> mPredictedApps;
 
     public FairphoneLauncherCallbacks(Launcher launcher) {
         mLauncher = launcher;
@@ -49,7 +53,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onResume() {
-
+        updatePredictedApps();
     }
 
     @Override
@@ -297,7 +301,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public List<ComponentKey> getPredictedApps() {
-        return null;
+        return mPredictedApps;
     }
 
     /**
@@ -347,5 +351,15 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
 
+    }
+
+    private void updatePredictedApps() {
+        if (UsageStatsHelper.isUsageDataAvailable()) {
+            new Runnable() {
+                public void run() {
+                    mPredictedApps = UsageStatsHelper.getMostUsedApps(mLauncher);
+                }
+            }.run();
+        }
     }
 }
