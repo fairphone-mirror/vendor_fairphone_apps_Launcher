@@ -49,6 +49,14 @@
             launcher:packageName="com.google.android.apps.photos" />
     </folder>
 
+    <!-- AppsOrange -->
+    <favorite
+        launcher:className="com.orange.update.DashboardActivity"
+        launcher:packageName="com.orange.update"
+        launcher:screen="0"
+        launcher:x="2"
+        launcher:y="4" />
+
     <resolve
         launcher:screen="0"
         launcher:x="3"
