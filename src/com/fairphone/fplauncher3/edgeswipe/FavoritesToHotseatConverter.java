@@ -30,6 +30,7 @@ import com.android.launcher3.IconCache;
 import com.android.launcher3.ItemInfo;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherAppState;
+import com.android.launcher3.LauncherFiles;
 import com.android.launcher3.LauncherModel;
 import com.android.launcher3.LauncherProvider;
 import com.android.launcher3.LauncherSettings;
@@ -144,7 +145,7 @@ public abstract class FavoritesToHotseatConverter {
     }
 
     private static SharedPreferences getSharedPrefs(Context context) {
-        return context.getSharedPreferences(LauncherAppState.getSharedPreferencesKey(),
+        return context.getSharedPreferences(LauncherFiles.SHARED_PREFERENCES_KEY,
                 Context.MODE_PRIVATE);
     }
 }

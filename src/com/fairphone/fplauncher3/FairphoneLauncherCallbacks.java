@@ -1,22 +1,18 @@
 package com.fairphone.fplauncher3;
 
-import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
-import android.content.pm.LauncherActivityInfo;
-import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.View;
 
 import com.android.launcher3.AppInfo;
-import com.android.launcher3.InsettableFrameLayout;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherCallbacks;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.allapps.AllAppsSearchBarController;
-import com.android.launcher3.compat.UserHandleCompat;
+import com.android.launcher3.logging.UserEventDispatcher;
 import com.android.launcher3.util.ComponentKey;
 
 import java.io.FileDescriptor;
@@ -107,6 +103,16 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
+    public void onAttachedToWindow() {
+
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+
+    }
+
+    @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         return false;
     }
@@ -144,57 +150,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public void onClickAllAppsButton(View v) {
-
-    }
-
-    @Override
     public void bindAllApplications(ArrayList<AppInfo> apps) {
-
-    }
-
-    @Override
-    public void onClickFolderIcon(View v) {
-
-    }
-
-    @Override
-    public void onClickAppShortcut(View v) {
-
-    }
-
-    @Override
-    public void onClickPagedViewIcon(View v) {
-
-    }
-
-    @Override
-    public void onClickWallpaperPicker(View v) {
-
-    }
-
-    @Override
-    public void onClickSettingsButton(View v) {
-
-    }
-
-    @Override
-    public void onClickAddWidgetButton(View v) {
-
-    }
-
-    @Override
-    public void onPageSwitch(View newPage, int newPageIndex) {
-
-    }
-
-    @Override
-    public void onWorkspaceLockedChanged() {
-
-    }
-
-    @Override
-    public void onDragStarted(View view) {
 
     }
 
@@ -209,29 +165,13 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public boolean forceDisableVoiceButtonProxy() {
+    public void onWorkspaceLockedChanged() {
+
+    }
+
+    @Override
+    public boolean startSearch(String initialQuery, boolean selectInitialQuery, Bundle appSearchData) {
         return false;
-    }
-
-    @Override
-    public boolean providesSearch() {
-        // In combination with null value of getQsbBar(): Removes search bar
-        return true;
-    }
-
-    @Override
-    public boolean startSearch(String initialQuery, boolean selectInitialQuery, Bundle appSearchData, Rect sourceBounds) {
-        return false;
-    }
-
-    @Override
-    public boolean startSearchFromAllApps(String query) {
-        return false;
-    }
-
-    @Override
-    public void startVoice() {
-
     }
 
     @Override
@@ -250,22 +190,12 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public Intent getFirstRunActivity() {
+    public Bundle getAdditionalSearchWidgetOptions() {
         return null;
     }
 
     @Override
-    public boolean hasFirstRunActivity() {
-        return false;
-    }
-
-    @Override
-    public boolean hasDismissableIntroScreen() {
-        return false;
-    }
-
-    @Override
-    public View getIntroScreen() {
+    public UserEventDispatcher getUserEventDispatcher() {
         return null;
     }
 
@@ -280,21 +210,6 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public ComponentName getWallpaperPickerComponent() {
-        return null;
-    }
-
-    @Override
-    public boolean overrideWallpaperDimensions() {
-        return false;
-    }
-
-    @Override
-    public boolean isLauncherPreinstalled() {
-        return false;
-    }
-
-    @Override
     public AllAppsSearchBarController getAllAppsSearchBarController() {
         return null;
     }
@@ -304,27 +219,9 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
         return mPredictedApps;
     }
 
-    /**
-     * Returning true will immediately result in a call to {@link #setLauncherOverlayView(ViewGroup,
-     * Launcher.LauncherOverlayCallbacks)}.
-     *
-     * @return true if this launcher extension will provide an overlay
-     */
     @Override
-    public boolean hasLauncherOverlay() {
-        return false;
-    }
-
-    /**
-     * Handshake to establish an overlay relationship
-     *
-     * @param container Full screen overlay ViewGroup into which custom views can be placed.
-     * @param callbacks A set of callbacks provided by Launcher in relation to the overlay
-     * @return an interface used to make requests and notify the Launcher in relation to the overlay
-     */
-    @Override
-    public Launcher.LauncherOverlay setLauncherOverlayView(InsettableFrameLayout container, Launcher.LauncherOverlayCallbacks callbacks) {
-        return null;
+    public int getSearchBarHeight() {
+        return SEARCH_BAR_HEIGHT_NORMAL;
     }
 
     /**
@@ -336,6 +233,11 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     @Override
     public void setLauncherSearchCallback(Object callbacks) {
 
+    }
+
+    @Override
+    public boolean shouldShowDiscoveryBounce() {
+        return false;
     }
 
     /**
