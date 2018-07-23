@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2015 The Android Open Source Project
+ * Copyright (C) 2020 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,5 +26,9 @@ public final class FeatureFlags extends BaseFlags {
     // Feature flag to enable moving the QSB on the 0th screen of the workspace.
     public static final boolean QSB_ON_FIRST_SCREEN = false;
     // When enabled the all-apps icon is not added to the hotseat.
-    public static final boolean NO_ALL_APPS_ICON = false;
+    public static boolean NO_ALL_APPS_ICON = false;
+
+    public static void showAllAppsIcon(boolean enabled) {
+        NO_ALL_APPS_ICON = !enabled;
+    }
 }

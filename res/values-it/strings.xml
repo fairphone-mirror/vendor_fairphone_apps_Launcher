@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Strings for settings -->
+    <!-- Title of All Apps Icon setting [CHAR_LIMIT=50] -->
+    <string name="show_all_apps_icon_title">"Mostra l\'icona di tutte le app"</string>
+    <!-- Text explaining the All Apps Icon setting. [CHAR_LIMIT=100] -->
+    <string name="show_all_apps_icon_desc">"Accedi alla schermata Applicazioni dall\'hotseat"</string>
+
+</resources>
