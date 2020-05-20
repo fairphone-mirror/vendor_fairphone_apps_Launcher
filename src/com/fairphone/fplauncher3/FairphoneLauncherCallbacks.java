@@ -20,7 +20,6 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fairphone.fplauncher3.edgeswipe.FavoritesToHotseatConverter;
 import com.fairphone.fplauncher3.helper.UsageStatsHelper;
 
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
@@ -144,9 +143,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void finishBindingItems(boolean upgradePath) {
-        if (!FavoritesToHotseatConverter.hasMigrationRunAlready(mLauncher)) {
-            FavoritesToHotseatConverter.migrateFavoritesToHotseat(mLauncher);
-        }
+
     }
 
     @Override

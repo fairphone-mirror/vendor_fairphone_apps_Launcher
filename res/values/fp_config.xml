@@ -1,15 +1,4 @@
 <resources>
-    <!--
-         Default apps loaded into legacy edgeswipe menu and by extension into
-         hotseat at migration from legacy to new FairphoneLauncher3.
-    -->
-    <string name="edge_swipe_default_apps">
-        com.android.dialer,com.android.dialer.DialtactsActivity;
-        com.google.android.apps.messaging,com.google.android.apps.messaging.ui.ConversationListActivity;
-        com.android.chrome,com.google.android.apps.chrome.Main;
-        com.google.android.GoogleCamera,com.android.camera.CameraLauncher;
-    </string>
-
     <!-- Shortcut preferred placements.  An item denotes a component (component name) and its
          placement on a screen (screen and coordinates). These elements have to be comma-separated. -->
     <string-array name="shortcut_preferred_placements">
