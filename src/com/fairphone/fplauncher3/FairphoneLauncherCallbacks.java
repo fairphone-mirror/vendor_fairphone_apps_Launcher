@@ -4,21 +4,14 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.View;
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherCallbacks;
-import com.android.launcher3.Utilities;
-import com.android.launcher3.allapps.AllAppsSearchBarController;
-import com.android.launcher3.logging.UserEventDispatcher;
-import com.android.launcher3.util.ComponentKey;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.List;
 
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
 
@@ -29,17 +22,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public void preOnCreate() {
-
-    }
-
-    @Override
     public void onCreate(Bundle savedInstanceState) {
-
-    }
-
-    @Override
-    public void preOnResume() {
 
     }
 
@@ -74,27 +57,12 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public void onPostCreate(Bundle savedInstanceState) {
-
-    }
-
-    @Override
-    public void onNewIntent(Intent intent) {
-
-    }
-
-    @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
 
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
 
     }
 
@@ -109,17 +77,12 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-        return false;
-    }
-
-    @Override
     public void dump(String prefix, FileDescriptor fd, PrintWriter w, String[] args) {
 
     }
 
     @Override
-    public void onHomeIntent() {
+    public void onHomeIntent(boolean internalStateHandled) {
 
     }
 
@@ -139,27 +102,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public void finishBindingItems(boolean upgradePath) {
-
-    }
-
-    @Override
     public void bindAllApplications(ArrayList<AppInfo> apps) {
-
-    }
-
-    @Override
-    public void onInteractionBegin() {
-
-    }
-
-    @Override
-    public void onInteractionEnd() {
-
-    }
-
-    @Override
-    public void onWorkspaceLockedChanged() {
 
     }
 
@@ -169,68 +112,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public boolean hasCustomContentToLeft() {
-        return false;
-    }
-
-    @Override
-    public void populateCustomContentContainer() {
-
-    }
-
-    @Override
-    public View getQsbBar() {
-        return null;
-    }
-
-    @Override
-    public Bundle getAdditionalSearchWidgetOptions() {
-        return null;
-    }
-
-    @Override
-    public UserEventDispatcher getUserEventDispatcher() {
-        return null;
-    }
-
-    @Override
-    public boolean shouldMoveToDefaultScreenOnHomeIntent() {
-        return true;
-    }
-
-    @Override
     public boolean hasSettings() {
-        return false;
-    }
-
-    @Override
-    public AllAppsSearchBarController getAllAppsSearchBarController() {
-        return null;
-    }
-
-    @Override
-    public List<ComponentKey> getPredictedApps() {
-        return null;
-    }
-
-    @Override
-    public int getSearchBarHeight() {
-        return SEARCH_BAR_HEIGHT_NORMAL;
-    }
-
-    /**
-     * Sets the callbacks to allow reacting the actions of search overlays of the launcher.
-     *
-     * @param callbacks A set of callbacks to the Launcher, is actually a LauncherSearchCallback,
-     *                  but for implementation purposes is passed around as an object.
-     */
-    @Override
-    public void setLauncherSearchCallback(Object callbacks) {
-
-    }
-
-    @Override
-    public boolean shouldShowDiscoveryBounce() {
         return false;
     }
 
