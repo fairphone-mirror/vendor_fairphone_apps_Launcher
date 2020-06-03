@@ -20,12 +20,9 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fairphone.fplauncher3.helper.UsageStatsHelper;
-
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
 
     private final Launcher mLauncher;
-    private List<ComponentKey> mPredictedApps;
 
     public FairphoneLauncherCallbacks(Launcher launcher) {
         mLauncher = launcher;
@@ -48,7 +45,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onResume() {
-        updatePredictedApps();
+
     }
 
     @Override
@@ -213,7 +210,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public List<ComponentKey> getPredictedApps() {
-        return mPredictedApps;
+        return null;
     }
 
     @Override
@@ -250,15 +247,5 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
 
-    }
-
-    private void updatePredictedApps() {
-        if (UsageStatsHelper.isUsageDataAvailable()) {
-            new Runnable() {
-                public void run() {
-                    mPredictedApps = UsageStatsHelper.getMostUsedApps(mLauncher);
-                }
-            }.run();
-        }
     }
 }
