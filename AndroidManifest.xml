@@ -3,8 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.fairphone.fplauncher3"
-    android:versionCode="10005"
-    android:versionName="1.0.5">
+    android:versionCode="10100"
+    android:versionName="1.1.0">
     <uses-sdk android:targetSdkVersion="23" android:minSdkVersion="21"/>
 
     <permission
