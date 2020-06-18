@@ -6,7 +6,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_PACKAGE_NAME := FairphoneLauncher3
 LOCAL_SDK_VERSION := current
-LOCAL_MIN_SDK_VERSION := 21
+LOCAL_MIN_SDK_VERSION := 26
 LOCAL_OVERRIDES_PACKAGES := Home Launcher2 Launcher3 Launcher3QuickStep
 LOCAL_PRIVILEGED_MODULE := true
 LOCAL_CERTIFICATE := platform
@@ -46,7 +46,6 @@ LOCAL_PROTO_JAVA_OUTPUT_PARAMS := enum_style=java
 LOCAL_AAPT_FLAGS := \
 		--auto-add-overlay \
 		--extra-packages android.support.v7.recyclerview \
-		--extra-packages com.android.launcher3
 
 LOCAL_JACK_COVERAGE_INCLUDE_FILTER := com.android.launcher3.*
 
