@@ -113,7 +113,7 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public boolean hasSettings() {
-        return false;
+        return true;
     }
 
     /**
