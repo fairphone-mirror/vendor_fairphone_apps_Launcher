@@ -100,18 +100,8 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
     }
 
     @Override
-    public void bindAllApplications(ArrayList<AppInfo> apps) {
-
-    }
-
-    @Override
     public boolean startSearch(String initialQuery, boolean selectInitialQuery, Bundle appSearchData) {
         return false;
-    }
-
-    @Override
-    public boolean hasSettings() {
-        return true;
     }
 
     /**
