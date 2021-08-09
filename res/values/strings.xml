@@ -7,10 +7,4 @@
     <!-- Default home screen folder title -->
     <string name="google_title" translatable="false">Google</string>
 
-    <!-- Strings for settings -->
-    <!-- Title of All Apps Icon setting [CHAR_LIMIT=50] -->
-    <string name="show_all_apps_icon_title">Show all apps icon</string>
-    <!-- Text explaining the All Apps Icon setting. [CHAR_LIMIT=100] -->
-    <string name="show_all_apps_icon_desc">Access the app drawer from the hotseat</string>
-
 </resources>

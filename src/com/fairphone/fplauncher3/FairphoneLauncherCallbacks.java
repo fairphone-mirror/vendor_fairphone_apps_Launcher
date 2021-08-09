@@ -8,16 +8,12 @@ import android.os.Bundle;
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherCallbacks;
-import com.android.launcher3.Utilities;
-import com.android.launcher3.config.FeatureFlags;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPreferenceChangeListener {
-
-    private static final String KEY_SHOW_ALL_APPS_ICON = "pref_show_all_apps_icon";
 
     private final Launcher mLauncher;
 
@@ -27,11 +23,6 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        /* Update feature flag from stored preference */
-        updateAllAppsIconFlag(Utilities.getPrefs(mLauncher));
-
-        SharedPreferences sharedPreferences = Utilities.getPrefs(mLauncher);
-        sharedPreferences.registerOnSharedPreferenceChangeListener(this);
     }
 
     @Override
@@ -56,8 +47,6 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
 
     @Override
     public void onDestroy() {
-        SharedPreferences sharedPreferences = Utilities.getPrefs(mLauncher);
-        sharedPreferences.unregisterOnSharedPreferenceChangeListener(this);
     }
 
     @Override
@@ -137,19 +126,5 @@ public class FairphoneLauncherCallbacks implements LauncherCallbacks, OnSharedPr
      */
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-        if (KEY_SHOW_ALL_APPS_ICON.equals(key)) {
-            updateAllAppsIconFlag(sharedPreferences);
-
-            /*
-             * Loaded state of workspace needs to be reset to clear any icon
-             * occupying the slot of the all apps icon.
-             */
-            mLauncher.getModel().forceReload();
-        }
-    }
-
-    private void updateAllAppsIconFlag(SharedPreferences sharedPreferences) {
-        boolean enabled = sharedPreferences.getBoolean(KEY_SHOW_ALL_APPS_ICON, true);
-        FeatureFlags.showAllAppsIcon(enabled);
     }
 }
