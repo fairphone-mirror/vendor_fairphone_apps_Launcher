@@ -2,7 +2,7 @@
 
 <resources>
 
-    <string name="app_name" translatable="false">Fairphone Launcher</string>
+    <string name="derived_app_name" translatable="false">Fairphone Launcher</string>
 
     <!-- Default home screen folder title -->
     <string name="google_title" translatable="false">Google</string>
