@@ -6,7 +6,7 @@
     android:versionCode="10100"
     android:versionName="1.1.0">
 
-    <uses-sdk android:targetSdkVersion="28" android:minSdkVersion="28"/>
+    <uses-sdk android:targetSdkVersion="29" android:minSdkVersion="29"/>
 
     <application
         android:backupAgent="com.android.launcher3.LauncherBackupAgent"
