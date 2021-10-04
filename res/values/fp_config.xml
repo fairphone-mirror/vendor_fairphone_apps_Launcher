@@ -4,4 +4,6 @@
     <string-array name="shortcut_preferred_placements">
         <item>com.orange.orangeetmoi/.OrangeEtMoi,0,1,4</item>
     </string-array>
+
+    <string name="wallpaper_picker_package" translatable="false">com.android.wallpaperpicker</string>
 </resources>
